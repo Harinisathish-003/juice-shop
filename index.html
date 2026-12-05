@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ZEST — Fresh Juice Bar</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500&family=Bebas+Neue&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ══════════════════════════════════
+     PAGE LOADER
+══════════════════════════════════ -->
+<div id="loader">
+  <div class="loader-logo">ZE<span>S</span>T</div>
+  <div class="loader-bar"><div class="loader-fill"></div></div>
+</div>
+
+<!-- ══════════════════════════════════
+     CUSTOM CURSOR
+══════════════════════════════════ -->
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<!-- ══════════════════════════════════
+     MOBILE MENU DRAWER
+══════════════════════════════════ -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#menu"    onclick="closeMobileMenu()">Menu</a>
+  <a href="#about"   onclick="closeMobileMenu()">About</a>
+  <a href="#process" onclick="closeMobileMenu()">Process</a>
+  <a href="#reviews" onclick="closeMobileMenu()">Reviews</a>
+  <a href="#order"   onclick="closeMobileMenu()" class="mob-cta">Order Now</a>
+</div>
+
+<!-- ══════════════════════════════════
+     NAVIGATION
+══════════════════════════════════ -->
+<nav id="nav">
+  <div class="nav-logo">ZE<span>S</span>T</div>
+  <ul class="nav-links">
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#order" class="nav-cta">Order Now</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- ══════════════════════════════════
+     HERO
+══════════════════════════════════ -->
+<section class="hero" id="home">
+  <div class="hero-bg-circle c1"></div>
+  <div class="hero-bg-circle c2"></div>
+
+  <div class="hero-content">
+    <div class="hero-tag"><span class="dot"></span> Now open · Fresh daily</div>
+    <h1>Pure <em>Nature</em><br>In Every<br>Sip.</h1>
+    <p class="hero-sub">Cold-pressed, hand-crafted juices made from locally sourced fruits — no sugar, no preservatives, just pure bliss.</p>
+    <div class="hero-btns">
+      <button class="btn-primary" onclick="document.getElementById('menu').scrollIntoView({behavior:'smooth'})">Explore Menu</button>
+      <button class="btn-outline" onclick="document.getElementById('about').scrollIntoView({behavior:'smooth'})">Our Story</button>
+    </div>
+  </div>
+
+  <!-- Floating Visual -->
+  <div class="hero-visual" id="heroVisual">
+    <div class="juice-bowl">
+      <div class="fruit-orbit">
+        <div class="fruit-badge b1">🍊</div>
+        <div class="fruit-badge b2">🍋</div>
+        <div class="fruit-badge b3">🍓</div>
+      </div>
+    </div>
+    <div class="float-label l1">
+      <div class="lbadge">🌿</div>
+      <div><strong>100% Organic</strong><br><small style="color:#888">No preservatives</small></div>
+    </div>
+    <div class="float-label l2">
+      <div class="lbadge">⭐</div>
+      <div><strong>4.9 Rating</strong><br><small style="color:#888">2,400+ reviews</small></div>
+    </div>
+  </div>
+
+  <div class="scroll-hint">
+    <div class="scroll-line"></div>
+    <span>SCROLL TO EXPLORE</span>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════
+     MARQUEE TICKER
+══════════════════════════════════ -->
+<div class="marquee-wrap">
+  <div class="marquee-track" id="marqueeTrack">
+    <div class="marquee-item">Cold Pressed <span>✦</span></div>
+    <div class="marquee-item">Seasonal Flavors <span>✦</span></div>
+    <div class="marquee-item">100% Organic <span>✦</span></div>
+    <div class="marquee-item">No Added Sugar <span>✦</span></div>
+    <div class="marquee-item">Hand-Crafted Daily <span>✦</span></div>
+    <div class="marquee-item">Farm to Glass <span>✦</span></div>
+    <div class="marquee-item">Cold Pressed <span>✦</span></div>
+    <div class="marquee-item">Seasonal Flavors <span>✦</span></div>
+    <div class="marquee-item">100% Organic <span>✦</span></div>
+    <div class="marquee-item">No Added Sugar <span>✦</span></div>
+    <div class="marquee-item">Hand-Crafted Daily <span>✦</span></div>
+    <div class="marquee-item">Farm to Glass <span>✦</span></div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+     PARALLAX ABOUT
+══════════════════════════════════ -->
+<section class="parallax-section" id="about">
+  <div class="parallax-bg" id="parallaxBg"></div>
+  <div class="parallax-shapes" id="parallaxShapes">
+    <div class="p-shape s1" data-speed="0.3"></div>
+    <div class="p-shape s2" data-speed="0.5"></div>
+    <div class="p-shape s3" data-speed="0.7"></div>
+  </div>
+  <div class="parallax-content">
+    <div>
+      <span class="section-label reveal">— Our Philosophy</span>
+      <h2 class="section-title reveal reveal-delay-1">We believe <em>real</em> juice<br>changes everything.</h2>
+      <p class="section-body reveal reveal-delay-2">At ZEST, we source only the freshest seasonal produce from local farms within 50 miles. Our cold-press process preserves up to 3× more nutrients than conventional juicing — giving you nature's best in every bottle.</p>
+      <button class="btn-primary reveal reveal-delay-3" onclick="document.getElementById('menu').scrollIntoView({behavior:'smooth'})">See Our Menu</button>
+    </div>
+    <div>
+      <div class="cards-stack reveal reveal-delay-1">
+        <div class="stack-card c3">
+          <div class="card-icon">🌱</div>
+          <div class="card-title">Local Sourcing</div>
+          <div class="card-text">Every fruit traced to a named farm within 50 miles of our kitchen.</div>
+        </div>
+        <div class="stack-card c2">
+          <div class="card-icon">❄️</div>
+          <div class="card-title">Cold-Pressed</div>
+          <div class="card-text">No heat, no oxidation — maximum nutrients locked in every sip.</div>
+        </div>
+        <div class="stack-card c1">
+          <div class="card-icon">💚</div>
+          <div class="card-title">Zero Waste</div>
+          <div class="card-text">Our pulp goes to compost. Our bottles go back to you. Planet first.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════
+     STATS COUNTER
+══════════════════════════════════ -->
+<div class="stats-section">
+  <div class="stat reveal">
+    <div class="stat-num" data-target="50000">0</div>
+    <div class="stat-label">Bottles Served</div>
+  </div>
+  <div class="stat reveal reveal-delay-1">
+    <div class="stat-num" data-target="24">0</div>
+    <div class="stat-label">Flavors on Menu</div>
+  </div>
+  <div class="stat reveal reveal-delay-2">
+    <div class="stat-num" data-target="12">0</div>
+    <div class="stat-label">Local Farm Partners</div>
+  </div>
+  <div class="stat reveal reveal-delay-3">
+    <div class="stat-num" data-target="99">0</div>
+    <div class="stat-label">% Customer Satisfaction</div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+     3D CAROUSEL — BESTSELLERS
+══════════════════════════════════ -->
+<section class="carousel-section" id="carousel">
+  <span class="section-label">— Signature Blends</span>
+  <h2 class="section-title" style="padding: 0 60px">Our <em>Bestsellers</em></h2>
+
+  <div class="carousel-3d-wrap">
+    <div class="carousel-3d" id="carousel3d">
+
+      <div class="carousel-item i0">
+        <div class="item-bg"></div>
+        <div class="item-emoji">🍊</div>
+        <div class="item-info">
+          <div class="item-name">Citrus Bliss</div>
+          <div class="item-desc">Orange · Lemon · Ginger</div>
+          <div class="item-price">₹625</div>
+        </div>
+      </div>
+
+      <div class="carousel-item i1">
+        <div class="item-bg"></div>
+        <div class="item-emoji">🥑</div>
+        <div class="item-info">
+          <div class="item-name">Green Dream</div>
+          <div class="item-desc">Spinach · Apple · Mint</div>
+          <div class="item-price">₹669</div>
+        </div>
+      </div>
+
+      <div class="carousel-item i2">
+        <div class="item-bg"></div>
+        <div class="item-emoji">🍓</div>
+        <div class="item-info">
+          <div class="item-name">Berry Rush</div>
+          <div class="item-desc">Strawberry · Pomegranate · Beet</div>
+          <div class="item-price">₹710</div>
+        </div>
+      </div>
+
+      <div class="carousel-item i3">
+        <div class="item-bg"></div>
+        <div class="item-emoji">🥭</div>
+        <div class="item-info">
+          <div class="item-name">Mango Magic</div>
+          <div class="item-desc">Mango · Turmeric · Coconut</div>
+          <div class="item-price">₹752</div>
+        </div>
+      </div>
+
+      <div class="carousel-item i4">
+        <div class="item-bg"></div>
+        <div class="item-emoji">🍍</div>
+        <div class="item-info">
+          <div class="item-name">Tropical Storm</div>
+          <div class="item-desc">Pineapple · Cucumber · Aloe</div>
+          <div class="item-price">₹710</div>
+        </div>
+      </div>
+
+      <div class="carousel-item i5">
+        <div class="item-bg"></div>
+        <div class="item-emoji">🍇</div>
+        <div class="item-info">
+          <div class="item-name">Purple Rain</div>
+          <div class="item-desc">Grape · Blueberry · Lavender</div>
+          <div class="item-price">₹794</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="carousel-controls">
+    <button class="carousel-btn" id="carouselPrev">←</button>
+    <div class="carousel-dots" id="carouselDots"></div>
+    <button class="carousel-btn" id="carouselNext">→</button>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════
+     SWIPEABLE FULL MENU
+══════════════════════════════════ -->
+<section class="menu-section" id="menu">
+  <div class="menu-header">
+    <span class="section-label reveal">— Full Menu</span>
+    <h2 class="section-title reveal reveal-delay-1">Pick Your<br><em>Perfect</em> Sip</h2>
+    <div class="menu-filter">
+      <button class="filter-btn active">All</button>
+      <button class="filter-btn">Cold Press</button>
+      <button class="filter-btn">Smoothies</button>
+      <button class="filter-btn">Shots</button>
+      <button class="filter-btn">Seasonal</button>
+    </div>
+  </div>
+
+  <div class="swipe-track-wrap" id="swipeWrap">
+    <div class="swipe-track" id="swipeTrack">
+
+      <div class="menu-card m0">
+        <div class="menu-card-img">🍊</div>
+        <div class="menu-card-body">
+          <div class="menu-card-name">Sunrise Shot</div>
+          <div class="menu-card-tags"><span class="tag">Cold Press</span><span class="tag">Vitamin C</span></div>
+          <div class="menu-card-price-row"><span class="menu-price">₹499</span><button class="add-btn">+</button></div>
+        </div>
+      </div>
+
+      <div class="menu-card m1">
+        <div class="menu-card-img">🥬</div>
+        <div class="menu-card-body">
+          <div class="menu-card-name">Green Goddess</div>
+          <div class="menu-card-tags"><span class="tag">Smoothie</span><span class="tag">Detox</span></div>
+          <div class="menu-card-price-row"><span class="menu-price">₹710</span><button class="add-btn">+</button></div>
+        </div>
+      </div>
+
+      <div class="menu-card m2">
+        <div class="menu-card-img">🍒</div>
+        <div class="menu-card-body">
+          <div class="menu-card-name">Cherry Bomb</div>
+          <div class="menu-card-tags"><span class="tag">Cold Press</span><span class="tag">Antioxidant</span></div>
+          <div class="menu-card-price-row"><span class="menu-price">₹625</span><button class="add-btn">+</button></div>
+        </div>
+      </div>
+
+      <div class="menu-card m3">
+        <div class="menu-card-img">🥒</div>
+        <div class="menu-card-body">
+          <div class="menu-card-name">Chill Pill</div>
+          <div class="menu-card-tags"><span class="tag">Seasonal</span><span class="tag">Hydration</span></div>
+          <div class="menu-card-price-row"><span class="menu-price">₹585</span><button class="add-btn">+</button></div>
+        </div>
+      </div>
+
+      <div class="menu-card m4">
+        <div class="menu-card-img">🥕</div>
+        <div class="menu-card-body">
+          <div class="menu-card-name">Glow Up</div>
+          <div class="menu-card-tags"><span class="tag">Shot</span><span class="tag">Immunity</span></div>
+          <div class="menu-card-price-row"><span class="menu-price">₹419</span><button class="add-btn">+</button></div>
+        </div>
+      </div>
+
+      <div class="menu-card m5">
+        <div class="menu-card-img">🫐</div>
+        <div class="menu-card-body">
+          <div class="menu-card-name">Brain Fuel</div>
+          <div class="menu-card-tags"><span class="tag">Smoothie</span><span class="tag">Focus</span></div>
+          <div class="menu-card-price-row"><span class="menu-price">₹752</span><button class="add-btn">+</button></div>
+        </div>
+      </div>
+
+      <div class="menu-card m6">
+        <div class="menu-card-img">🌿</div>
+        <div class="menu-card-body">
+          <div class="menu-card-name">Zen Blend</div>
+          <div class="menu-card-tags"><span class="tag">Seasonal</span><span class="tag">Relax</span></div>
+          <div class="menu-card-price-row"><span class="menu-price">₹669</span><button class="add-btn">+</button></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+  <div class="swipe-arrows">
+    <button class="swipe-arr" id="swipePrev">←</button>
+    <button class="swipe-arr" id="swipeNext">→</button>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════
+     PROCESS — FARM TO GLASS
+══════════════════════════════════ -->
+<section class="process-section" id="process">
+  <div style="text-align:center">
+    <span class="section-label">— How We Make It</span>
+    <h2 class="section-title">From Farm to <em>Glass</em></h2>
+  </div>
+  <div class="process-steps">
+
+    <div class="process-step">
+      <div class="step-num">01</div>
+      <div class="step-icon">🌾</div>
+      <div class="step-title">Harvest</div>
+      <div class="step-text">Seasonal fruits picked at peak ripeness from our farm network each morning.</div>
+      <div class="step-connector"></div>
+    </div>
+
+    <div class="process-step">
+      <div class="step-num">02</div>
+      <div class="step-icon">🧹</div>
+      <div class="step-title">Wash &amp; Sort</div>
+      <div class="step-text">Triple-washed, hand-sorted. Only the best make it to the press.</div>
+      <div class="step-connector"></div>
+    </div>
+
+    <div class="process-step">
+      <div class="step-num">03</div>
+      <div class="step-icon">⚙️</div>
+      <div class="step-title">Cold Press</div>
+      <div class="step-text">Hydraulic press extracts juice without heat — preserving every enzyme.</div>
+      <div class="step-connector"></div>
+    </div>
+
+    <div class="process-step">
+      <div class="step-num">04</div>
+      <div class="step-icon">🎉</div>
+      <div class="step-title">Bottle &amp; Serve</div>
+      <div class="step-text">Sealed within 30 minutes. In your hands within 4 hours. Maximum freshness.</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════════════════════════════
+     TESTIMONIALS
+══════════════════════════════════ -->
+<section class="testimonial-section" id="reviews">
+  <div style="text-align:center">
+    <span class="section-label reveal">— Happy Customers</span>
+    <h2 class="section-title reveal reveal-delay-1">People <em>Love</em> ZEST</h2>
+  </div>
+  <div style="overflow:hidden">
+    <div class="testimonial-track" id="testimonialTrack">
+
+      <div class="testimonial-card">
+        <div class="t-stars">★★★★★</div>
+        <div class="t-quote">"</div>
+        <div class="t-text">The Green Dream is the only thing that gets me through Monday mornings. Honestly, I don't know how I lived without ZEST.</div>
+        <div class="t-author">
+          <div class="t-avatar" style="background:#F0FFF4">🧑</div>
+          <div><div class="t-name">Marcus T.</div><div class="t-role">Yoga Instructor</div></div>
+        </div>
+      </div>
+
+      <div class="testimonial-card">
+        <div class="t-stars">★★★★★</div>
+        <div class="t-quote">"</div>
+        <div class="t-text">I've tried every juice bar in the city. ZEST isn't even a competition — the Citrus Bliss hits different every single time.</div>
+        <div class="t-author">
+          <div class="t-avatar" style="background:#FFF5F0">👩</div>
+          <div><div class="t-name">Priya N.</div><div class="t-role">Nutritionist</div></div>
+        </div>
+      </div>
+
+      <div class="testimonial-card">
+        <div class="t-stars">★★★★★</div>
+        <div class="t-quote">"</div>
+        <div class="t-text">My whole team is obsessed. We do a weekly ZEST order now — it's changed our office wellness game completely.</div>
+        <div class="t-author">
+          <div class="t-avatar" style="background:#FFF0CC">🧔</div>
+          <div><div class="t-name">Daniel K.</div><div class="t-role">Startup Founder</div></div>
+        </div>
+      </div>
+
+      <div class="testimonial-card">
+        <div class="t-stars">★★★★★</div>
+        <div class="t-quote">"</div>
+        <div class="t-text">Berry Rush is pure magic. I started ordering as a health kick and now it's a genuine daily ritual. Best thing I ever did.</div>
+        <div class="t-author">
+          <div class="t-avatar" style="background:#EEF2FF">👱‍♀️</div>
+          <div><div class="t-name">Sofia R.</div><div class="t-role">Marathon Runner</div></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+  <div style="display:flex;gap:12px;justify-content:center;margin-top:32px">
+    <button class="swipe-arr" id="testimonialPrev" style="background:#1A1209">←</button>
+    <button class="swipe-arr" id="testimonialNext" style="background:#1A1209">→</button>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════
+     CTA
+══════════════════════════════════ -->
+<section class="cta-section" id="order">
+  <div style="position:relative;z-index:1">
+    <span class="section-label" style="color:rgba(255,255,255,.7)">— Ready to sip?</span>
+    <h2 class="section-title">Order Fresh.<br>Live Better.</h2>
+    <p>Same-day delivery or pick up in store. Order by 10am for morning delivery.</p>
+    <button class="btn-white">Start Your Order →</button>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════
+     FOOTER
+══════════════════════════════════ -->
+<footer>
+  <div class="foot-brand">
+    <div class="nav-logo">ZE<span>S</span>T</div>
+    <p class="foot-desc">Cold-pressed, hand-crafted juice made with love and local produce. Serving freshness since 2019.</p>
+  </div>
+  <div>
+    <h4>MENU</h4>
+    <a href="#">Cold Press</a>
+    <a href="#">Smoothies</a>
+    <a href="#">Shots &amp; Boosters</a>
+    <a href="#">Seasonal Specials</a>
+  </div>
+  <div>
+    <h4>COMPANY</h4>
+    <a href="#">Our Story</a>
+    <a href="#">Farm Partners</a>
+    <a href="#">Sustainability</a>
+    <a href="#">Careers</a>
+  </div>
+  <div>
+    <h4>CONNECT</h4>
+    <a href="#">Instagram</a>
+    <a href="#">TikTok</a>
+    <a href="#">Newsletter</a>
+    <a href="#">Contact Us</a>
+  </div>
+</footer>
+
+<div class="foot-bottom">
+  <span>© 2026 ZEST Juice Bar. All rights reserved.</span>
+  <span>Made with 🍊 and cold-press love</span>
+</div>
+
+<!-- ══════════════════════════════════
+     JAVASCRIPT
+══════════════════════════════════ -->
+<script src="script.js"></script>
+</body>
+</html>
